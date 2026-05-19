@@ -1,0 +1,1112 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dossier IPOP - Soumou Ghazouani</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary-color: #0a3a5c;
+            --secondary-color: #1e5a96;
+            --accent-color: #d4a574;
+            --text-dark: #1a1a1a;
+            --text-light: #666666;
+            --bg-light: #f8f9fa;
+            --bg-white: #ffffff;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            color: var(--text-dark);
+            line-height: 1.6;
+            background-color: var(--bg-light);
+        }
+
+        /* Header y Navegación */
+        header {
+            background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
+            color: white;
+            padding: 1.5rem 2rem;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        header .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 2rem;
+        }
+
+        header .logo {
+            font-size: 1.8rem;
+            font-weight: 700;
+            letter-spacing: 1px;
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+        }
+
+        header .logo span {
+            color: var(--accent-color);
+        }
+
+        nav {
+            display: flex;
+            gap: 2rem;
+            align-items: center;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            font-size: 0.95rem;
+            font-weight: 500;
+            transition: color 0.3s ease;
+            padding: 0.5rem 0;
+            border-bottom: 2px solid transparent;
+        }
+
+        nav a:hover {
+            color: var(--accent-color);
+            border-bottom-color: var(--accent-color);
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
+            color: white;
+            padding: 4rem 2rem;
+            text-align: center;
+            animation: fadeInDown 0.8s ease;
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            font-weight: 700;
+            letter-spacing: 2px;
+        }
+
+        .hero h1 span {
+            color: var(--accent-color);
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            margin-bottom: 2rem;
+            opacity: 0.95;
+        }
+
+        .hero-info {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .hero-card {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 1.5rem;
+            border-radius: 10px;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            transition: transform 0.3s ease;
+        }
+
+        .hero-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .hero-card h3 {
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            opacity: 0.8;
+            margin-bottom: 0.5rem;
+            letter-spacing: 1px;
+        }
+
+        .hero-card p {
+            font-size: 1.3rem;
+            margin: 0;
+        }
+
+        /* Main Container */
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        /* Secciones */
+        section {
+            padding: 4rem 2rem;
+            animation: fadeInUp 0.6s ease 0.2s both;
+        }
+
+        section:nth-child(even) {
+            background-color: var(--bg-white);
+        }
+
+        section:nth-child(odd) {
+            background-color: var(--bg-light);
+        }
+
+        h2 {
+            font-size: 2rem;
+            color: var(--primary-color);
+            margin-bottom: 1rem;
+            position: relative;
+            display: inline-block;
+        }
+
+        h2::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 0;
+            width: 50px;
+            height: 4px;
+            background: var(--accent-color);
+            border-radius: 2px;
+        }
+
+        /* DAFO */
+        .dafo-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .dafo-card {
+            padding: 2rem;
+            border-radius: 10px;
+            color: white;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .dafo-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 12px 35px rgba(0, 0, 0, 0.2);
+        }
+
+        .dafo-card h3 {
+            font-size: 1.3rem;
+            margin-bottom: 1.5rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .dafo-card ul {
+            list-style: none;
+        }
+
+        .dafo-card li {
+            padding: 0.6rem 0;
+            padding-left: 1.5rem;
+            position: relative;
+            line-height: 1.4;
+            font-size: 0.95rem;
+        }
+
+        .dafo-card li::before {
+            content: '▸';
+            position: absolute;
+            left: 0;
+            font-weight: bold;
+            font-size: 1.2rem;
+        }
+
+        .fortalezas {
+            background: linear-gradient(135deg, #2ecc71 0%, #27ae60 100%);
+        }
+
+        .debilidades {
+            background: linear-gradient(135deg, #e74c3c 0%, #c0392b 100%);
+        }
+
+        .oportunidades {
+            background: linear-gradient(135deg, #3498db 0%, #2980b9 100%);
+        }
+
+        .amenazas {
+            background: linear-gradient(135deg, #e67e22 0%, #d35400 100%);
+        }
+
+        /* Perfil Profesional */
+        .info-table {
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            margin: 2rem 0;
+        }
+
+        .info-row {
+            display: grid;
+            grid-template-columns: 1fr 2fr;
+            border-bottom: 1px solid var(--bg-light);
+        }
+
+        .info-row:last-child {
+            border-bottom: none;
+        }
+
+        .info-label {
+            background: var(--primary-color);
+            color: white;
+            padding: 1.5rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            font-size: 0.85rem;
+            letter-spacing: 1px;
+        }
+
+        .info-value {
+            padding: 1.5rem;
+            color: var(--text-dark);
+            font-size: 1rem;
+        }
+
+        .competencias-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin: 2rem 0;
+        }
+
+        .competencia-card {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 8px;
+            border-left: 4px solid var(--secondary-color);
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+            transition: all 0.3s ease;
+        }
+
+        .competencia-card:hover {
+            border-left-color: var(--accent-color);
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.12);
+        }
+
+        .competencia-card h4 {
+            color: var(--primary-color);
+            margin-bottom: 0.8rem;
+            font-size: 1rem;
+        }
+
+        .competencia-card p {
+            color: var(--text-light);
+            font-size: 0.9rem;
+            line-height: 1.5;
+        }
+
+        /* CV Europass */
+        .cv-section {
+            background: white;
+            padding: 2rem;
+            margin: 1.5rem 0;
+            border-radius: 10px;
+            border-left: 5px solid var(--secondary-color);
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+        }
+
+        .cv-section h3 {
+            color: var(--primary-color);
+            font-size: 1.3rem;
+            margin-bottom: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+        }
+
+        .cv-section h3::before {
+            content: '';
+            display: inline-block;
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: var(--accent-color);
+        }
+
+        /* Ofertas de Empleo */
+        .ofertas-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin: 2rem 0;
+        }
+
+        .oferta-card {
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+        }
+
+        .oferta-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.15);
+        }
+
+        .oferta-header {
+            background: linear-gradient(135deg, var(--secondary-color) 0%, var(--primary-color) 100%);
+            color: white;
+            padding: 2rem;
+        }
+
+        .oferta-header h3 {
+            font-size: 1.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .oferta-empresa {
+            font-size: 0.95rem;
+            opacity: 0.9;
+            margin-bottom: 0.5rem;
+        }
+
+        .valoracion {
+            display: inline-block;
+            background: var(--accent-color);
+            color: var(--primary-color);
+            padding: 0.4rem 0.8rem;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin-top: 0.5rem;
+        }
+
+        .oferta-body {
+            padding: 2rem;
+        }
+
+        .oferta-detail {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .oferta-detail-item {
+            border-left: 3px solid var(--accent-color);
+            padding-left: 1rem;
+        }
+
+        .oferta-detail-label {
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            color: var(--text-light);
+            font-weight: 600;
+            letter-spacing: 0.5px;
+            margin-bottom: 0.3rem;
+        }
+
+        .oferta-detail-value {
+            font-size: 1rem;
+            color: var(--text-dark);
+            font-weight: 500;
+        }
+
+        /* Plan de Mejora */
+        .plan-table {
+            width: 100%;
+            border-collapse: collapse;
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            margin: 2rem 0;
+        }
+
+        .plan-table thead {
+            background: var(--primary-color);
+            color: white;
+        }
+
+        .plan-table th {
+            padding: 1.2rem;
+            text-align: left;
+            font-weight: 600;
+            text-transform: uppercase;
+            font-size: 0.85rem;
+            letter-spacing: 0.5px;
+        }
+
+        .plan-table td {
+            padding: 1.2rem;
+            border-bottom: 1px solid var(--bg-light);
+        }
+
+        .plan-table tbody tr:hover {
+            background: var(--bg-light);
+        }
+
+        /* Hoja de Ruta */
+        .roadmap {
+            margin: 2rem 0;
+        }
+
+        .roadmap-item {
+            background: white;
+            padding: 2rem;
+            margin-bottom: 1.5rem;
+            border-radius: 10px;
+            border-left: 5px solid var(--secondary-color);
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+            position: relative;
+            transition: all 0.3s ease;
+        }
+
+        .roadmap-item:hover {
+            border-left-color: var(--accent-color);
+            transform: translateX(5px);
+        }
+
+        .roadmap-year {
+            color: var(--accent-color);
+            font-weight: 700;
+            font-size: 1.1rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .roadmap-title {
+            color: var(--primary-color);
+            font-size: 1.2rem;
+            font-weight: 600;
+            margin-bottom: 0.8rem;
+        }
+
+        .roadmap-content {
+            color: var(--text-light);
+            font-size: 0.95rem;
+        }
+
+        /* Footer */
+        footer {
+            background: var(--primary-color);
+            color: white;
+            text-align: center;
+            padding: 3rem 2rem;
+            margin-top: 3rem;
+        }
+
+        footer p {
+            opacity: 0.9;
+            margin-bottom: 0.5rem;
+        }
+
+        /* Animaciones */
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            header .container {
+                flex-direction: column;
+                gap: 1rem;
+            }
+
+            nav {
+                flex-direction: column;
+                gap: 1rem;
+                width: 100%;
+            }
+
+            nav a {
+                display: block;
+                text-align: center;
+            }
+
+            .hero h1 {
+                font-size: 2rem;
+            }
+
+            .dafo-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .info-row {
+                grid-template-columns: 1fr;
+            }
+
+            .oferta-detail {
+                grid-template-columns: 1fr;
+            }
+
+            .plan-table {
+                font-size: 0.85rem;
+            }
+
+            .plan-table th,
+            .plan-table td {
+                padding: 0.8rem;
+            }
+        }
+
+        /* Utilidades */
+        .text-center {
+            text-align: center;
+        }
+
+        .mt-3 {
+            margin-top: 3rem;
+        }
+
+        .mb-2 {
+            margin-bottom: 2rem;
+        }
+
+        .badge {
+            display: inline-block;
+            background: var(--accent-color);
+            color: var(--primary-color);
+            padding: 0.5rem 1rem;
+            border-radius: 25px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin: 0.3rem;
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <div class="logo">
+                📊 <span>IPOP</span>
+            </div>
+            <nav>
+                <a href="#personal">Perfil Personal</a>
+                <a href="#formativo">Perfil Formativo</a>
+                <a href="#profesionalizacion">Profesionalización</a>
+                <a href="#conclusion">Conclusión</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <h1>DOSSIER <span>IPOP</span></h1>
+            <p>Informe Personal de Orientación Profesional</p>
+            
+            <div class="hero-info">
+                <div class="hero-card">
+                    <h3>👤 Nombre</h3>
+                    <p>Soumou Ghazouani</p>
+                </div>
+                <div class="hero-card">
+                    <h3>🎓 Ciclo Formativo</h3>
+                    <p>Grado Superior en Administración y Finanzas</p>
+                </div>
+                <div class="hero-card">
+                    <h3>📍 Centro</h3>
+                    <p>CEAC FP Oficial - Barcelona</p>
+                </div>
+                <div class="hero-card">
+                    <h3>📅 Período</h3>
+                    <p>3º Trimestre - IPO 1</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- PARTE 1: PERFIL PERSONAL -->
+    <section id="personal">
+        <div class="container">
+            <h2>PARTE 1: PERFIL PERSONAL</h2>
+            
+            <h3 style="color: var(--secondary-color); margin-top: 2rem; margin-bottom: 1rem;">1.1 Análisis DAFO</h3>
+            <p style="color: var(--text-light); margin-bottom: 2rem;">
+                El análisis DAFO identifica mis fortalezas internas que puedo aprovechar, debilidades que debo mejorar, 
+                oportunidades del mercado que puedo maximizar, y amenazas externas que debo anticipar en mi carrera profesional.
+            </p>
+
+            <div class="dafo-grid">
+                <div class="dafo-card fortalezas">
+                    <h3>💪 Fortalezas</h3>
+                    <ul>
+                        <li>Habilidades analíticas y cálculo</li>
+                        <li>Organización y meticulosidad</li>
+                        <li>Comunicación clara y profesional</li>
+                        <li>Disposición para aprendizaje continuo</li>
+                        <li>Responsabilidad y compromiso</li>
+                    </ul>
+                </div>
+
+                <div class="dafo-card debilidades">
+                    <h3>⚠️ Debilidades</h3>
+                    <ul>
+                        <li>Experiencia laboral limitada</li>
+                        <li>Nivel de inglés intermedio (B1)</li>
+                        <li>Conocimiento limitado plataformas especializadas</li>
+                        <li>Confianza limitada en negociación</li>
+                        <li>Tendencia al perfeccionismo</li>
+                    </ul>
+                </div>
+
+                <div class="dafo-card oportunidades">
+                    <h3>⭐ Oportunidades</h3>
+                    <ul>
+                        <li>Fuerte demanda perfiles administrativos</li>
+                        <li>Digitalización de procesos administrativos</li>
+                        <li>Crecimiento sector servicios financieros</li>
+                        <li>Posibilidad de especializaciones</li>
+                        <li>Modalidades trabajo flexible</li>
+                    </ul>
+                </div>
+
+                <div class="dafo-card amenazas">
+                    <h3>🚨 Amenazas</h3>
+                    <ul>
+                        <li>Automatización tareas administrativas</li>
+                        <li>Mayor competencia internacional</li>
+                        <li>Requisitos cada vez más exigentes</li>
+                        <li>Cambios en legislación fiscal</li>
+                        <li>Inestabilidad económica</li>
+                    </ul>
+                </div>
+            </div>
+
+            <h3 style="color: var(--secondary-color); margin-top: 3rem; margin-bottom: 1rem;">1.2 Test Barcelona Activa - Reflexión Personal</h3>
+            <div style="background: white; padding: 2rem; border-radius: 10px; border-left: 5px solid var(--accent-color); box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);">
+                <p style="color: var(--text-dark); line-height: 1.8; margin-bottom: 1rem;">
+                    <strong>Resultados principales:</strong> Mi perfil refleja una clara orientación hacia áreas de Administración, Gestión y Finanzas, 
+                    con énfasis especial en Recursos Humanos y Organización.
+                </p>
+                <p style="color: var(--text-light);">
+                    Los resultados me confirman que mi inclinación hacia roles donde pueda gestionar procesos, trabajar con datos y contribuir a la 
+                    estructura organizacional es correcta. Lo que más me ha sorprendido es el alto puntaje en comunicación y coordinación de equipos, 
+                    revelando que mi mayor valor añadido puede estar en ser puente entre departamentos.<br><br>
+                    Una área donde el test sugiere mejora es en toma de riesgos e innovación. Necesito desarrollar una mentalidad más proactiva hacia 
+                    la innovación sin dejar de lado mi naturaleza meticulosa. En conclusión, estoy confiada de que he elegido la formación correcta 
+                    y que mis fortalezas naturales se alinean bien con las necesidades del mercado.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- PARTE 2: PERFIL FORMATIVO -->
+    <section id="formativo">
+        <div class="container">
+            <h2>PARTE 2: PERFIL FORMATIVO</h2>
+
+            <h3 style="color: var(--secondary-color); margin-top: 2rem; margin-bottom: 1rem;">2.1 Investigación del Perfil Profesional</h3>
+            
+            <div class="info-table">
+                <div class="info-row">
+                    <div class="info-label">Denominación</div>
+                    <div class="info-value">Técnico/a Superior en Administración y Finanzas</div>
+                </div>
+                <div class="info-row">
+                    <div class="info-label">Nivel de Cualificación</div>
+                    <div class="info-value">Nivel 3 (Grado Superior)</div>
+                </div>
+                <div class="info-row">
+                    <div class="info-label">Área Profesional</div>
+                    <div class="info-value">Administración y Gestión</div>
+                </div>
+                <div class="info-row">
+                    <div class="info-label">Duración de Formación</div>
+                    <div class="info-value">2 años (2.000 horas)</div>
+                </div>
+            </div>
+
+            <h3 style="color: var(--secondary-color); margin-top: 2rem; margin-bottom: 1rem;">Funciones Principales</h3>
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 1rem; margin-bottom: 2rem;">
+                <div style="background: #f0f8ff; padding: 1.5rem; border-radius: 8px; border-left: 4px solid var(--secondary-color);">
+                    <strong>Gestión Contable</strong>
+                    <p style="color: var(--text-light); margin-top: 0.5rem;">Registro de operaciones contables, asientos, libro mayor</p>
+                </div>
+                <div style="background: #f0f8ff; padding: 1.5rem; border-radius: 8px; border-left: 4px solid var(--secondary-color);">
+                    <strong>Proceso de Nóminas</strong>
+                    <p style="color: var(--text-light); margin-top: 0.5rem;">Cálculo de salarios, retenciones, cotizaciones</p>
+                </div>
+                <div style="background: #f0f8ff; padding: 1.5rem; border-radius: 8px; border-left: 4px solid var(--secondary-color);">
+                    <strong>Administración Tributaria</strong>
+                    <p style="color: var(--text-light); margin-top: 0.5rem;">Presentación de declaraciones fiscales (IVA, IRPF)</p>
+                </div>
+                <div style="background: #f0f8ff; padding: 1.5rem; border-radius: 8px; border-left: 4px solid var(--secondary-color);">
+                    <strong>Cumplimiento Normativo</strong>
+                    <p style="color: var(--text-light); margin-top: 0.5rem;">Alineación con legislación vigente</p>
+                </div>
+            </div>
+
+            <h3 style="color: var(--secondary-color); margin-bottom: 1rem;">Competencias Técnicas Clave</h3>
+            <div class="competencias-grid">
+                <div class="competencia-card">
+                    <h4>Contabilidad General y Analítica</h4>
+                    <p>Registro, análisis y control de operaciones contables</p>
+                </div>
+                <div class="competencia-card">
+                    <h4>Gestión Fiscal y Tributaria</h4>
+                    <p>Cumplimiento de obligaciones fiscales y tributarias</p>
+                </div>
+                <div class="competencia-card">
+                    <h4>Gestión de Nóminas</h4>
+                    <p>Cálculo y procesamiento de nóminas y retenciones</p>
+                </div>
+                <div class="competencia-card">
+                    <h4>Herramientas Ofimáticas</h4>
+                    <p>Dominio de software de gestión y análisis de datos</p>
+                </div>
+            </div>
+
+            <h3 style="color: var(--secondary-color); margin-top: 3rem; margin-bottom: 1rem;">2.2 Lugar de Trabajo de Interés</h3>
+            
+            <div style="background: white; padding: 2rem; border-radius: 10px; box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08); margin-bottom: 2rem;">
+                <p><strong>Especialización:</strong> <span class="badge">Técnico/a en Administración y Gestión de RRHH</span></p>
+                <p style="margin-top: 1rem;"><strong>Tipo de Empresa:</strong> Empresa mediana (100-500 empleados)</p>
+                <p><strong>Departamento:</strong> Recursos Humanos / Administración</p>
+            </div>
+
+            <h3 style="color: var(--secondary-color); margin-bottom: 1rem;">Tareas y Funciones Diarias</h3>
+            <div class="competencias-grid">
+                <div class="competencia-card">
+                    <h4>📊 Nóminas</h4>
+                    <p>Procesamiento de nóminas y cambios salariales</p>
+                </div>
+                <div class="competencia-card">
+                    <h4>📋 Documentación</h4>
+                    <p>Preparación de documentación para contrataciones</p>
+                </div>
+                <div class="competencia-card">
+                    <h4>⏱️ Ausencias</h4>
+                    <p>Gestión de vacaciones, bajas médicas, permisos</p>
+                </div>
+                <div class="competencia-card">
+                    <h4>📈 Informes</h4>
+                    <p>Preparación de informes de rotación y costes</p>
+                </div>
+            </div>
+
+            <h3 style="color: var(--secondary-color); margin-top: 3rem; margin-bottom: 1rem;">2.3 Formaciones Complementarias</h3>
+            
+            <div class="dafo-grid" style="margin-top: 2rem;">
+                <div style="background: linear-gradient(135deg, #3498db 0%, #2980b9 100%); color: white; padding: 2rem; border-radius: 10px; box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);">
+                    <h3>🏢 Certificación SAP</h3>
+                    <p style="margin-top: 1rem; margin-bottom: 0.5rem;"><strong>Duración:</strong> 80-120 horas</p>
+                    <p style="margin-bottom: 0.5rem;"><strong>Inversión:</strong> €800-1.200</p>
+                    <p style="margin-top: 1rem; font-size: 0.9rem; line-height: 1.6;">Las empresas grandes requieren SAP. Amplía el rango de empresas donde puedo trabajar y es diferenciador clave en CV.</p>
+                </div>
+
+                <div style="background: linear-gradient(135deg, #e74c3c 0%, #c0392b 100%); color: white; padding: 2rem; border-radius: 10px; box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);">
+                    <h3>🔐 RGPD y Cumplimiento</h3>
+                    <p style="margin-top: 1rem; margin-bottom: 0.5rem;"><strong>Duración:</strong> 40-60 horas</p>
+                    <p style="margin-bottom: 0.5rem;"><strong>Inversión:</strong> €400-900</p>
+                    <p style="margin-top: 1rem; font-size: 0.9rem; line-height: 1.6;">Protección de Datos es área en crecimiento. Abre puertas a roles de Compliance Officer.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- PARTE 3: PROFESIONALIZACIÓN -->
+    <section id="profesionalizacion">
+        <div class="container">
+            <h2>PARTE 3: PROFESIONALIZACIÓN</h2>
+
+            <h3 style="color: var(--secondary-color); margin-top: 2rem; margin-bottom: 1rem;">3.1 Currículum Competencial - EUROPASS</h3>
+            
+            <div class="cv-section">
+                <h3>📚 Educación y Formación</h3>
+                <p><strong>2025-2027:</strong> Grado Superior en Administración y Finanzas</p>
+                <p style="color: var(--text-light); margin-top: 0.5rem;">CEAC FP Oficial - Barcelona, España</p>
+                <div style="margin-top: 1rem;">
+                    <span class="badge">Gestión Documentación</span>
+                    <span class="badge">RRHH</span>
+                    <span class="badge">Ofimática</span>
+                    <span class="badge">Gestión Financiera</span>
+                    <span class="badge">Contabilidad</span>
+                    <span class="badge">Simulación Empresarial</span>
+                </div>
+            </div>
+
+            <div class="cv-section">
+                <h3>💼 Experiencia Profesional</h3>
+                <p><strong>Junio 2024 - Actualidad:</strong> Barista</p>
+                <p style="color: var(--text-light); margin-top: 0.5rem;">Santagoria - Barcelona, España</p>
+                <ul style="margin-top: 1rem; margin-left: 2rem; color: var(--text-light);">
+                    <li>Preparación de bebidas calientes y frías</li>
+                    <li>Atención al cliente y gestión de pedidos</li>
+                    <li>Cobro en caja y manejo de TPV</li>
+                    <li>Control de stock y reposición de productos</li>
+                </ul>
+            </div>
+
+            <div class="cv-section">
+                <h3>🎯 Competencias Clave</h3>
+                <div class="competencias-grid">
+                    <div class="competencia-card">
+                        <h4>Comunicación</h4>
+                        <p>Capacidad de comunicarme de forma clara y efectiva con clientes y compañeros</p>
+                    </div>
+                    <div class="competencia-card">
+                        <h4>Organización</h4>
+                        <p>Capacidad para planificar tareas y cumplir plazos con eficacia</p>
+                    </div>
+                    <div class="competencia-card">
+                        <h4>Responsabilidad</h4>
+                        <p>Compromiso con el trabajo bien hecho y confidencialidad</p>
+                    </div>
+                    <div class="competencia-card">
+                        <h4>Trabajo en Equipo</h4>
+                        <p>Facilidad para colaborar y apoyar al equipo para alcanzar objetivos</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="cv-section">
+                <h3>🌐 Idiomas</h3>
+                <p><span class="badge">Árabe (Lengua Materna)</span> <span class="badge">Francés (C1 - Avanzado)</span> <span class="badge">Español (B2 - Avanzado)</span> <span class="badge">Inglés (B1 - Intermedio)</span></p>
+            </div>
+
+            <h3 style="color: var(--secondary-color); margin-top: 3rem; margin-bottom: 1rem;">3.2 Plan de Mejora de Competencias Profesionales</h3>
+            
+            <table class="plan-table">
+                <thead>
+                    <tr>
+                        <th>Nº</th>
+                        <th>Objetivo</th>
+                        <th>Estrategias</th>
+                        <th>Calendario</th>
+                        <th>Evidencias</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>1</strong></td>
+                        <td>Dominio SAP/software</td>
+                        <td>Certificación + práctica + manual</td>
+                        <td>Ene-Dic 2026</td>
+                        <td>Certificado, nóminas</td>
+                    </tr>
+                    <tr>
+                        <td><strong>2</strong></td>
+                        <td>Mejorar inglés B1→B2</td>
+                        <td>Curso + estudio + examen</td>
+                        <td>Feb-Nov 2026</td>
+                        <td>Trinity ISE II</td>
+                    </tr>
+                    <tr>
+                        <td><strong>3</strong></td>
+                        <td>Innovación procesos</td>
+                        <td>Documentar + analizar + piloto</td>
+                        <td>Mar-Nov 2026</td>
+                        <td>Diagramas, implementación</td>
+                    </tr>
+                    <tr>
+                        <td><strong>4</strong></td>
+                        <td>Especialización RGPD</td>
+                        <td>Curso + auditoría + capacitación</td>
+                        <td>Jun 2026-Jul 2027</td>
+                        <td>Certificado, auditoría</td>
+                    </tr>
+                    <tr>
+                        <td><strong>5</strong></td>
+                        <td>Liderazgo: mentoría</td>
+                        <td>Guías + sesiones + delegación</td>
+                        <td>Sep 2026-Dic 2027</td>
+                        <td>Vídeos tutoriales, feedback</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <div style="background: linear-gradient(135deg, var(--accent-color) 0%, #c39b6d 100%); color: var(--primary-color); padding: 2rem; border-radius: 10px; margin-top: 2rem; text-align: center;">
+                <p style="margin-bottom: 0.5rem;"><strong>Inversión total:</strong> €3.000-4.500</p>
+                <p style="margin-bottom: 0;"><strong>Dedicación semanal:</strong> 7-10h/semana</p>
+            </div>
+
+            <h3 style="color: var(--secondary-color); margin-top: 3rem; margin-bottom: 1rem;">3.3 Ofertas Laborales de Interés</h3>
+
+            <div class="ofertas-grid">
+                <div class="oferta-card">
+                    <div class="oferta-header">
+                        <h3>Técnico/a en Administración RRHH</h3>
+                        <p class="oferta-empresa">Manpower España</p>
+                        <span class="valoracion">85% - Compatible</span>
+                    </div>
+                    <div class="oferta-body">
+                        <div class="oferta-detail">
+                            <div class="oferta-detail-item">
+                                <div class="oferta-detail-label">Ubicación</div>
+                                <div class="oferta-detail-value">Barcelona (Zona 22@)</div>
+                            </div>
+                            <div class="oferta-detail-item">
+                                <div class="oferta-detail-label">Contrato</div>
+                                <div class="oferta-detail-value">Indefinido, 40h/semana</div>
+                            </div>
+                        </div>
+                        <div class="oferta-detail">
+                            <div class="oferta-detail-item">
+                                <div class="oferta-detail-label">Salario</div>
+                                <div class="oferta-detail-value">€19.000-22.000</div>
+                            </div>
+                            <div class="oferta-detail-item">
+                                <div class="oferta-detail-label">Empresa</div>
+                                <div class="oferta-detail-value">500+ empleados</div>
+                            </div>
+                        </div>
+                        <p style="font-size: 0.9rem; color: var(--text-light); margin-top: 1rem;"><strong>Beneficios:</strong> Seguro médico privado, teletrabajo 1-2 días, presupuesto formación €800</p>
+                    </div>
+                </div>
+
+                <div class="oferta-card">
+                    <div class="oferta-header">
+                        <h3>Administrativo/a Contable Junior</h3>
+                        <p class="oferta-empresa">Olistic</p>
+                        <span class="valoracion">95% - MUY COMPATIBLE</span>
+                    </div>
+                    <div class="oferta-body">
+                        <div class="oferta-detail">
+                            <div class="oferta-detail-item">
+                                <div class="oferta-detail-label">Ubicación</div>
+                                <div class="oferta-detail-value">Barcelona, Catalonia</div>
+                            </div>
+                            <div class="oferta-detail-item">
+                                <div class="oferta-detail-label">Contrato</div>
+                                <div class="oferta-detail-value">Temporal 6m + indefinido</div>
+                            </div>
+                        </div>
+                        <div class="oferta-detail">
+                            <div class="oferta-detail-item">
+                                <div class="oferta-detail-label">Salario</div>
+                                <div class="oferta-detail-value">€18.500-20.000</div>
+                            </div>
+                            <div class="oferta-detail-item">
+                                <div class="oferta-detail-label">Empresa</div>
+                                <div class="oferta-detail-value">150-200 empleados (PYME)</div>
+                            </div>
+                        </div>
+                        <p style="font-size: 0.9rem; color: var(--text-light); margin-top: 1rem;"><strong>Ventaja:</strong> Excelente entrada al mercado laboral con posibilidad de permanencia</p>
+                    </div>
+                </div>
+            </div>
+
+            <h3 style="color: var(--secondary-color); margin-top: 3rem; margin-bottom: 1rem;">3.4 Hoja de Ruta Profesional 2024-2031</h3>
+            
+            <div class="roadmap">
+                <div class="roadmap-item">
+                    <div class="roadmap-year">2024-2026</div>
+                    <div class="roadmap-title">FORMACIÓN BASE</div>
+                    <div class="roadmap-content">Grado Superior en Administración y Finanzas + FCT</div>
+                </div>
+
+                <div class="roadmap-item">
+                    <div class="roadmap-year">2026-2027</div>
+                    <div class="roadmap-title">CONSOLIDACIÓN (Año 1)</div>
+                    <div class="roadmap-content">
+                        <strong>Salario:</strong> €18-22k<br>
+                        <strong>Objetivos:</strong> Experiencia práctica, certificación SAP
+                    </div>
+                </div>
+
+                <div class="roadmap-item">
+                    <div class="roadmap-year">2027-2028</div>
+                    <div class="roadmap-title">ESPECIALIZACIÓN (Año 2)</div>
+                    <div class="roadmap-content">
+                        <strong>Salario:</strong> €22-26k (+15-20%)<br>
+                        <strong>Objetivos:</strong> RGPD, supervisión
+                    </div>
+                </div>
+
+                <div class="roadmap-item">
+                    <div class="roadmap-year">2028-2029</div>
+                    <div class="roadmap-title">CONSOLIDACIÓN MEDIA (Año 3)</div>
+                    <div class="roadmap-content">
+                        <strong>Salario:</strong> €26-30k (+20%)<br>
+                        <strong>Objetivos:</strong> Mentoring, proyectos complejos
+                    </div>
+                </div>
+
+                <div class="roadmap-item">
+                    <div class="roadmap-year">2029-2031</div>
+                    <div class="roadmap-title">ESPECIALISTA/COORDINADOR (Años 4-5)</div>
+                    <div class="roadmap-content">
+                        <strong>Salario:</strong> €30-40k<br>
+                        <strong>Opciones:</strong> Supervisor, Compliance Officer, Dirección
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CONCLUSIÓN -->
+    <section id="conclusion">
+        <div class="container text-center">
+            <h2 style="display: block; text-align: center;">✨ CONCLUSIÓN FINAL</h2>
+            
+            <div style="background: white; padding: 3rem 2rem; border-radius: 10px; box-shadow: 0 4px 25px rgba(0, 0, 0, 0.1); max-width: 800px; margin: 2rem auto;">
+                <p style="font-size: 1.1rem; line-height: 1.8; color: var(--text-dark); margin-bottom: 1.5rem;">
+                    Este dossier representa mi análisis profundo, realista y ambicioso de mi inserción en el mercado laboral.
+                </p>
+                
+                <div style="text-align: left; margin: 2rem 0;">
+                    <p style="margin-bottom: 1rem;"><strong style="color: var(--primary-color);">✓ Mis fortalezas:</strong> <span style="color: var(--text-light);">Responsabilidad, precisión, orientación al aprendizaje, comunicación</span></p>
+                    <p style="margin-bottom: 1rem;"><strong style="color: var(--primary-color);">✓ Áreas de mejora:</strong> <span style="color: var(--text-light);">Experiencia laboral, inglés, innovación</span></p>
+                    <p style="margin-bottom: 1rem;"><strong style="color: var(--primary-color);">✓ Mi nicho en el mercado:</strong> <span style="color: var(--text-light);">Administración y RRHH en empresas medianas Barcelona</span></p>
+                    <p><strong style="color: var(--primary-color);">✓ Mi plan concreto:</strong> <span style="color: var(--text-light);">Objetivos medibles, acciones específicas, plazos realistas</span></p>
+                </div>
+
+                <p style="font-size: 1rem; font-style: italic; color: var(--secondary-color); margin-top: 2rem;">
+                    "No pretendo ser perfecta, pero sí ser profesional, responsable y comprometida con mejorar continuamente."
+                </p>
+
+                <p style="font-size: 1rem; font-weight: 600; color: var(--primary-color); margin-top: 2rem;">
+                    Estoy lista para contribuir desde el primer día de trabajo.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <p><strong>Dossier IPOP - Soumou Ghazouani</strong></p>
+            <p>Grado Superior en Administración y Finanzas</p>
+            <p>CEAC FP Oficial, Barcelona | Módulo IPO 1 - 3º Trimestre 2026</p>
+            <p style="margin-top: 1.5rem; opacity: 0.7; font-size: 0.9rem;">© 2026 - Todos los derechos reservados</p>
+        </div>
+    </footer>
+</body>
+</html>
